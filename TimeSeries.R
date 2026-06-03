@@ -4,8 +4,6 @@ rm(list=ls())
 cat('\014')
 graphics.off()
 
-
-
 #################### Caricamento Librerie ####################
 
 #install.packages('fpp2')
@@ -13,10 +11,6 @@ graphics.off()
 library(fpp2)
 library(forecast)
 library(astsa)
-
-
-
-
 
 #################### Elaborazione dati #################### 
 
@@ -41,8 +35,6 @@ lines(time, a)
 lines(time[(split+1):length(a)], a[(split+1):length(a)], col=2)
 dev.off()
 
-
-
 #Decomposition
 
 jpeg("STLDecomposition.jpg", width = 1200, height = 900, quality = 90)
@@ -64,8 +56,6 @@ jpeg("deTrend.jpg", width = 1200, height = 900, quality = 90)
 plot(t_tr, res_lin, type="l")
 title('DeTrend Lineare')
 dev.off()
-
-
 
 #DeTrend Quadratico
 reg_quad<-lm(a_tr~t_tr+I(t_tr^2))
@@ -103,7 +93,6 @@ residui_std_log1<-res_log1/sd(res_log1)
 curve(dnorm, -3, +3)
 title('Residual Distr vs Normal Distr')
 lines(density(residui_std_log1), col=2)
-#
 
 #DeTrend Quadratica con dati Trasformati
 reg_log2<-lm(a_log~t_tr+I(t_tr^2))
@@ -125,8 +114,6 @@ plot(stl(ts(log(a10[1:split]), start=c(1991, 7), frequency = 12), s.window='peri
 title('Scomposizione STL')
 dev.off()
 
-
-
 #################### Stationarity ####################
 
 jpeg("ACF.jpg", width = 1200, height = 900, quality = 90)
@@ -140,8 +127,6 @@ dev.off()
 #Osservo 
 #in acf ho una periodicita ogni 6/12 mesi di lag 2->suggerisce un MA2
 #in pacf ho una periodicita di un solo lag cje si ripete una sola volta ->suggerisce un AR1
-
-
 
 #################### Models & Forecasts ####################
 
@@ -177,8 +162,6 @@ plot(for_ma, ylim=c(-0.5,0.5))
 title('Prediction MA 1')
 lines(low_ma, col=2)
 lines(up_ma, col=2)
-
-
 
 ########## Model AR 1 ##########
 p<-1
@@ -244,7 +227,6 @@ mae<-mean(abs(a_te-forecast_quad))
 mse<-mean((a_te-forecast_quad)^2)
 mape<-mean(abs((a_te-forecast_quad)/a_te))
 cat('MAE:', mae, '\nMSE:', mse, '\nMAPE:', mape, '\n')
-
 
 
 ########## Model ARMA(1,1)(1,1) ##########
@@ -319,8 +301,6 @@ mse<-mean((a_te-forecast_quad)^2)
 mape<-mean(abs((a_te-forecast_quad)/a_te))
 cat('MAE:', mae, '\nMSE:', mse, '\nMAPE:', mape, '\n')
 
-
-
 ########## Model ARMA(2,1)(1,1)12 ##########
 p<-2
 d<-0
@@ -380,7 +360,6 @@ lines(t_te, up_lin, col=4, lty=2, lwd=1)
 dev.off()
 #legend("topleft", legend=c("Series", "Forecast", "Bounds"), col=c(1, 2, 4), lwd=2, lty=c(1,1,2))
 
-
 mae<-mean(abs(a_te-forecast_lin))
 mse<-mean((a_te-forecast_lin)^2)
 mape<-mean(abs((a_te-forecast_lin)/a_te))
@@ -390,8 +369,6 @@ mae<-mean(abs(a_te-forecast_quad))
 mse<-mean((a_te-forecast_quad)^2)
 mape<-mean(abs((a_te-forecast_quad)/a_te))
 cat('MAE:', mae, '\nMSE:', mse, '\nMAPE:', mape, '\n')
-
-
 
 
 #nella funzione model mi viene grafiato: mi da info sulla significatività
